@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Special Page</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: black;
+            overflow: hidden;
+        }
+
+        img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes float {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) scale(0.3);
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), -100vh) scale(1);
+            }
+        }
+
+        .balloon {
+            position: fixed;
+            font-size: 50px;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <img src="./lock/me.jpeg" alt="Beautiful Image">
+
+    <script>
+        // Balloons floating animation
+        function createBalloons() {
+            const balloonEmojis = ['🎈', '🎈', '🎈', '🎈'];
+
+            // Create balloons continuously
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const balloon = document.createElement("div");
+                    balloon.className = "balloon";
+                    balloon.innerHTML = balloonEmojis[Math.floor(Math.random() * balloonEmojis.length)];
+                    const startX = Math.random() * 100;
+                    balloon.style.cssText = `
+                        left: ${startX}%;
+                        top: 100%;
+                        --tx: ${(Math.random() - 0.5) * 100}px;
+                        animation: float ${4 + Math.random() * 3}s ease-in forwards;
+                    `;
+                    document.body.appendChild(balloon);
+
+                    // Remove element after animation
+                    setTimeout(() => balloon.remove(), 7000);
+                }, i * 300);
+            }
+        }
+
+        // Trigger balloons on page load
+        window.addEventListener('load', createBalloons);
+    </script>
+</body>
+
+</html>
